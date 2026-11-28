@@ -1,152 +1,185 @@
-
 /* ==========================================================================
    ExpenseMate - Base JavaScript
-   Theme, language, password visibility and sidebar controls.
+   Theme (light/dark), language (English/Arabic), show/hide password,
+   sidebar collapse (desktop) and navigation drawer (mobile).
    No external libraries required.
    ========================================================================== */
 
 (function () {
     "use strict";
 
-    /* ======================================================================
-       1. THEME: LIGHT / DARK
-       ====================================================================== */
+    var THEME_KEY = "expensemate.theme";
+    var LANG_KEY = "expensemate.lang";
+    var SIDEBAR_KEY = "expensemate.sidebar";
+    var DESKTOP_MIN_WIDTH = 992;
 
-    var THEME_STORAGE_KEY = "expensemate.theme";
     var root = document.documentElement;
+    var body = document.body;
 
-    function getSavedTheme() {
+    /* ----------------------------------------------------------------------
+       Storage helpers (never throw if storage is blocked)
+       ---------------------------------------------------------------------- */
+    function readStorage(key) {
         try {
-            var saved = localStorage.getItem(THEME_STORAGE_KEY);
-
-            if (saved === "light" || saved === "dark") {
-                return saved;
-            }
+            return localStorage.getItem(key);
         } catch (e) {
-            // Ignore storage errors.
+            return null;
         }
-
-        if (
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches
-        ) {
-            return "dark";
-        }
-
-        return "light";
     }
 
-    function updateThemeButtons(theme) {
+    function writeStorage(key, value) {
+        try {
+            localStorage.setItem(key, value);
+        } catch (e) {
+            /* Storage unavailable (private mode, blocked): ignore. */
+        }
+    }
+
+    /* ----------------------------------------------------------------------
+       Small label dictionary for the buttons this file controls.
+       Page text is translated separately by static/js/i18n.js.
+       ---------------------------------------------------------------------- */
+    var LABELS = {
+        en: {
+            darkMode: "Switch to dark mode",
+            lightMode: "Switch to light mode",
+            switchLang: "Switch language",
+            showPassword: "Show password",
+            hidePassword: "Hide password",
+            collapse: "Collapse Sidebar",
+            expand: "Expand Sidebar",
+            openNav: "Open navigation",
+            closeNav: "Close navigation"
+        },
+        ar: {
+            darkMode: "التبديل إلى الوضع الداكن",
+            lightMode: "التبديل إلى الوضع الفاتح",
+            switchLang: "تغيير اللغة",
+            showPassword: "إظهار كلمة المرور",
+            hidePassword: "إخفاء كلمة المرور",
+            collapse: "طي الشريط الجانبي",
+            expand: "توسيع الشريط الجانبي",
+            openNav: "فتح القائمة",
+            closeNav: "إغلاق القائمة"
+        }
+    };
+
+    function currentLang() {
+        return root.getAttribute("lang") === "ar" ? "ar" : "en";
+    }
+
+    function label(key) {
+        return LABELS[currentLang()][key];
+    }
+
+    function setLabel(element, text) {
+        element.setAttribute("aria-label", text);
+        element.setAttribute("title", text);
+    }
+
+    /* ----------------------------------------------------------------------
+       Theme (light / dark)
+       The saved theme is applied before first paint by a script in base.html.
+       ---------------------------------------------------------------------- */
+    function currentTheme() {
+        return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    }
+
+    function syncThemeButtons() {
+        var dark = currentTheme() === "dark";
+
         document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
             var icon = button.querySelector("i");
-            var isDark = theme === "dark";
 
-            button.setAttribute(
-                "aria-label",
-                isDark ? "Switch to light mode" : "Switch to dark mode"
-            );
-
-            button.setAttribute(
-                "title",
-                isDark ? "Switch to light mode" : "Switch to dark mode"
-            );
+            setLabel(button, dark ? label("lightMode") : label("darkMode"));
+            button.setAttribute("aria-pressed", dark ? "true" : "false");
 
             if (icon) {
-                icon.classList.toggle("bi-moon-stars", !isDark);
-                icon.classList.toggle("bi-sun", isDark);
+                icon.classList.toggle("bi-sun", dark);
+                icon.classList.toggle("bi-moon-stars", !dark);
             }
         });
     }
 
     function applyTheme(theme) {
-        if (theme !== "light" && theme !== "dark") {
-            theme = "light";
-        }
-
         root.setAttribute("data-theme", theme);
         root.setAttribute("data-bs-theme", theme);
-
-        try {
-            localStorage.setItem(THEME_STORAGE_KEY, theme);
-        } catch (e) {
-            // Ignore storage errors.
-        }
-
-        updateThemeButtons(theme);
-
-        document.dispatchEvent(
-            new CustomEvent("expensemate:theme-changed", {
-                detail: { theme: theme }
-            })
-        );
+        syncThemeButtons();
     }
 
     document.addEventListener("click", function (event) {
-        var button = event.target.closest("[data-theme-toggle]");
-
-        if (!button) {
+        if (!event.target.closest("[data-theme-toggle]")) {
             return;
         }
 
-        var currentTheme = root.getAttribute("data-theme") || "light";
-        var newTheme = currentTheme === "dark" ? "light" : "dark";
+        var next = currentTheme() === "dark" ? "light" : "dark";
 
-        applyTheme(newTheme);
+        writeStorage(THEME_KEY, next);
+        applyTheme(next);
     });
 
-    /* ======================================================================
-       2. LANGUAGE: ENGLISH / ARABIC
-       ====================================================================== */
+    // Follow the device setting while the user has not chosen a theme.
+    if (window.matchMedia) {
+        var systemQuery = window.matchMedia("(prefers-color-scheme: dark)");
+        var onSystemChange = function (event) {
+            var saved = readStorage(THEME_KEY);
 
-    function getCurrentLanguage() {
-        if (window.ExpenseMateI18n) {
-            return window.ExpenseMateI18n.getLanguage();
+            if (saved !== "light" && saved !== "dark") {
+                applyTheme(event.matches ? "dark" : "light");
+            }
+        };
+
+        if (systemQuery.addEventListener) {
+            systemQuery.addEventListener("change", onSystemChange);
+        } else if (systemQuery.addListener) {
+            systemQuery.addListener(onSystemChange);
         }
-
-        return root.getAttribute("lang") || "en";
     }
 
-    function toggleLanguage() {
-        if (!window.ExpenseMateI18n) {
-            console.error(
-                "ExpenseMate: i18n.js is not loaded. Check the script order."
-            );
-            return;
+    // Keep several open tabs in sync.
+    window.addEventListener("storage", function (event) {
+        if (event.key === THEME_KEY && (event.newValue === "light" || event.newValue === "dark")) {
+            applyTheme(event.newValue);
         }
 
-        var currentLanguage = getCurrentLanguage();
+        if (event.key === LANG_KEY && (event.newValue === "en" || event.newValue === "ar")) {
+            window.location.reload();
+        }
+    });
 
-        var newLanguage = currentLanguage === "en" ? "ar" : "en";
+    /* ----------------------------------------------------------------------
+       Language (English / Arabic)
+       The pre-paint script in base.html sets lang, dir and the Bootstrap RTL
+       stylesheet. Switching saves the choice and reloads the page, which
+       applies direction and translation from a clean state.
+       ---------------------------------------------------------------------- */
+    function syncLanguageButtons() {
+        var arabic = currentLang() === "ar";
 
-        window.ExpenseMateI18n.setLanguage(newLanguage);
+        document.querySelectorAll("[data-lang-toggle]").forEach(function (button) {
+            var text = button.querySelector("[data-lang-label]");
+
+            setLabel(button, label("switchLang"));
+
+            if (text) {
+                text.textContent = arabic ? "English" : "العربية";
+            }
+        });
     }
 
     document.addEventListener("click", function (event) {
-        var button = event.target.closest("[data-lang-toggle]");
-
-        if (!button) {
+        if (!event.target.closest("[data-lang-toggle]")) {
             return;
         }
 
-        toggleLanguage();
+        writeStorage(LANG_KEY, currentLang() === "ar" ? "en" : "ar");
+        window.location.reload();
     });
 
-    /* ======================================================================
-       3. INITIAL THEME AND LANGUAGE BUTTONS
-       ====================================================================== */
-
-    document.addEventListener("DOMContentLoaded", function () {
-        applyTheme(getSavedTheme());
-
-        if (window.ExpenseMateI18n) {
-            updateLanguageButtons(getCurrentLanguage());
-        }
-    });
-
-    /* ======================================================================
-       4. SHOW / HIDE PASSWORD
-       ====================================================================== */
-
+    /* ----------------------------------------------------------------------
+       Show / hide password (works on every page, including login and register)
+       Usage: <button type="button" data-toggle-password="input_id">
+       ---------------------------------------------------------------------- */
     document.addEventListener("click", function (event) {
         var button = event.target.closest("[data-toggle-password]");
 
@@ -154,9 +187,7 @@
             return;
         }
 
-        var input = document.getElementById(
-            button.getAttribute("data-toggle-password")
-        );
+        var input = document.getElementById(button.getAttribute("data-toggle-password"));
 
         if (!input) {
             return;
@@ -166,16 +197,8 @@
         var icon = button.querySelector("i");
 
         input.type = show ? "text" : "password";
-
         button.setAttribute("aria-pressed", show ? "true" : "false");
-        button.setAttribute(
-            "aria-label",
-            show ? "Hide password" : "Show password"
-        );
-        button.setAttribute(
-            "title",
-            show ? "Hide password" : "Show password"
-        );
+        setLabel(button, show ? label("hidePassword") : label("showPassword"));
 
         if (icon) {
             icon.classList.toggle("bi-eye", !show);
@@ -183,20 +206,28 @@
         }
     });
 
-    /* ======================================================================
-       5. SIDEBAR
-       ====================================================================== */
+    function syncPasswordButtons() {
+        document.querySelectorAll("[data-toggle-password]").forEach(function (button) {
+            setLabel(button, label("showPassword"));
+        });
+    }
 
-    var SIDEBAR_STORAGE_KEY = "expensemate.sidebar";
-    var DESKTOP_MIN_WIDTH = 992;
+    /* ----------------------------------------------------------------------
+       Initial state for the buttons above
+       ---------------------------------------------------------------------- */
+    syncThemeButtons();
+    syncLanguageButtons();
+    syncPasswordButtons();
 
-    var body = document.body;
+    /* ----------------------------------------------------------------------
+       Sidebar (authenticated pages only)
+       ---------------------------------------------------------------------- */
     var sidebar = document.getElementById("appSidebar");
     var desktopToggle = document.getElementById("sidebarToggle");
     var mobileToggle = document.getElementById("mobileMenuBtn");
     var overlay = document.getElementById("sidebarOverlay");
 
-    // Guest pages have no sidebar.
+    // Guest pages (login, register) have no sidebar, so there is nothing more to do.
     if (!sidebar) {
         return;
     }
@@ -205,24 +236,7 @@
         return window.innerWidth >= DESKTOP_MIN_WIDTH;
     }
 
-    function readSavedSidebarState() {
-        try {
-            return localStorage.getItem(SIDEBAR_STORAGE_KEY);
-        } catch (e) {
-            return null;
-        }
-    }
-
-    function saveSidebarState(value) {
-        try {
-            localStorage.setItem(SIDEBAR_STORAGE_KEY, value);
-        } catch (e) {
-            // Ignore storage errors.
-        }
-    }
-
-    /* Desktop sidebar */
-
+    /* Desktop: collapse / expand */
     function syncDesktopToggle() {
         if (!desktopToggle) {
             return;
@@ -230,27 +244,18 @@
 
         var collapsed = body.classList.contains("sidebar-collapsed");
 
-        desktopToggle.setAttribute(
-            "aria-expanded",
-            collapsed ? "false" : "true"
-        );
-
-        desktopToggle.setAttribute(
-            "title",
-            collapsed ? "Expand Sidebar" : "Collapse Sidebar"
-        );
+        desktopToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        desktopToggle.setAttribute("title", collapsed ? label("expand") : label("collapse"));
     }
 
     function toggleCollapsed() {
         var collapsed = body.classList.toggle("sidebar-collapsed");
 
-        saveSidebarState(collapsed ? "collapsed" : "expanded");
-
+        writeStorage(SIDEBAR_KEY, collapsed ? "collapsed" : "expanded");
         syncDesktopToggle();
     }
 
-    /* Mobile navigation drawer */
-
+    /* Mobile: drawer open / close */
     function syncMobileToggle() {
         if (!mobileToggle) {
             return;
@@ -258,15 +263,8 @@
 
         var open = body.classList.contains("sidebar-open");
 
-        mobileToggle.setAttribute(
-            "aria-expanded",
-            open ? "true" : "false"
-        );
-
-        mobileToggle.setAttribute(
-            "aria-label",
-            open ? "Close navigation" : "Open navigation"
-        );
+        mobileToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        mobileToggle.setAttribute("aria-label", open ? label("closeNav") : label("openNav"));
     }
 
     function openDrawer() {
@@ -287,8 +285,7 @@
         }
     }
 
-    /* Sidebar events */
-
+    /* Events */
     if (desktopToggle) {
         desktopToggle.addEventListener("click", toggleCollapsed);
     }
@@ -302,10 +299,7 @@
     }
 
     document.addEventListener("keydown", function (event) {
-        if (
-            event.key === "Escape" &&
-            body.classList.contains("sidebar-open")
-        ) {
+        if (event.key === "Escape" && body.classList.contains("sidebar-open")) {
             closeDrawer();
 
             if (mobileToggle) {
@@ -320,8 +314,6 @@
         }
     });
 
-    /* Handle screen resizing */
-
     var wasDesktop = isDesktop();
 
     window.addEventListener("resize", function () {
@@ -335,11 +327,7 @@
 
         if (nowDesktop) {
             closeDrawer();
-
-            body.classList.toggle(
-                "sidebar-collapsed",
-                readSavedSidebarState() === "collapsed"
-            );
+            body.classList.toggle("sidebar-collapsed", readStorage(SIDEBAR_KEY) === "collapsed");
         } else {
             body.classList.remove("sidebar-collapsed");
         }
@@ -348,12 +336,10 @@
     });
 
     /* Initial sidebar state */
-
     if (!isDesktop()) {
         body.classList.remove("sidebar-collapsed");
     }
 
     syncDesktopToggle();
     syncMobileToggle();
-
 })();

@@ -1,483 +1,331 @@
-
 /* ==========================================================================
-   ExpenseMate - Internationalization (i18n)
-   Supports English and Arabic.
-   No external libraries required.
+   ExpenseMate - Arabic translation (frontend only)
+   Runs only when <html lang="ar">. It replaces English interface text with
+   Arabic by matching it against a dictionary. Text that is not in the
+   dictionary (user data, AI replies, backend messages) is left unchanged.
    ========================================================================== */
 
 (function () {
     "use strict";
 
-    var STORAGE_KEY = "expensemate.lang";
-    var DEFAULT_LANGUAGE = "en";
+    if (document.documentElement.getAttribute("lang") !== "ar") {
+        return;
+    }
 
     /* ----------------------------------------------------------------------
-       Translation dictionary
+       Dictionary (exact text -> Arabic)
        ---------------------------------------------------------------------- */
+    var DICT = {
+        /* Layout and navigation */
+        "Main Menu": "القائمة الرئيسية",
+        "Financial Planning": "التخطيط المالي",
+        "Account": "الحساب",
+        "Dashboard": "لوحة التحكم",
+        "Transactions": "المعاملات",
+        "Categories": "التصنيفات",
+        "Budgets": "الميزانيات",
+        "Savings Goals": "أهداف الادخار",
+        "My Profile": "ملفي الشخصي",
+        "Logout": "تسجيل الخروج",
+        "Financial Management": "الإدارة المالية",
+        "AI Assistant": "المساعد الذكي",
+        "Close": "إغلاق",
 
-    var translations = {
-        en: {
-            "ExpenseMate": "ExpenseMate",
-            "Main Menu": "Main Menu",
-            "Financial Planning": "Financial Planning",
-            "Account": "Account",
-            "Dashboard": "Dashboard",
-            "Transactions": "Transactions",
-            "Categories": "Categories",
-            "Budgets": "Budgets",
-            "Savings Goals": "Savings Goals",
-            "My Profile": "My Profile",
-            "Logout": "Logout",
-            "Financial Management": "Financial Management",
-            "AI Assistant": "AI Assistant",
-            "Welcome": "Welcome",
-            "Welcome, ": "Welcome, ",
-            "Close": "Close",
+        /* Common */
+        "Cancel": "إلغاء",
+        "Edit": "تعديل",
+        "Delete": "حذف",
+        "Update": "تحديث",
+        "Actions": "الإجراءات",
+        "Yes, Delete": "نعم، احذف",
+        "Confirm Delete": "تأكيد الحذف",
+        "Save Changes": "حفظ التغييرات",
+        "Are you sure?": "هل أنت متأكد؟",
+        "This action cannot be undone.": "لا يمكن التراجع عن هذا الإجراء.",
+        "Are you sure you want to delete": "هل أنت متأكد أنك تريد حذف",
+        "Are you sure you want to delete the budget for": "هل أنت متأكد أنك تريد حذف ميزانية",
+        "Are you sure you want to delete this transaction?": "هل أنت متأكد أنك تريد حذف هذه المعاملة؟",
+        "?": "؟",
 
-            "Login": "Login",
-            "Register": "Register",
-            "Sign In": "Sign In",
-            "Sign Up": "Sign Up",
-            "Username": "Username",
-            "Email": "Email",
-            "Password": "Password",
-            "Confirm Password": "Confirm Password",
-            "Remember me": "Remember me",
-            "Forgot Password?": "Forgot Password?",
-            "Don't have an account?": "Don't have an account?",
-            "Already have an account?": "Already have an account?",
+        /* Types and amounts */
+        "Income": "الدخل",
+        "Expense": "المصروف",
+        "Expenses": "المصروفات",
+        "Category": "التصنيف",
+        "Type": "النوع",
+        "Amount": "المبلغ",
+        "Date": "التاريخ",
+        "Description": "الوصف",
+        "No Category": "بدون تصنيف",
+        "Uncategorized": "غير مصنف",
 
-            "Income": "Income",
-            "Expense": "Expense",
-            "Total Income": "Total Income",
-            "Total Expenses": "Total Expenses",
-            "Monthly Balance": "Monthly Balance",
-            "Amount": "Amount",
-            "Date": "Date",
-            "Description": "Description",
-            "Title": "Title",
-            "Category": "Category",
-            "Type": "Type",
-            "Actions": "Actions",
-            "Status": "Status",
-            "Search": "Search",
-            "Filter": "Filter",
-            "All": "All",
-            "Save": "Save",
-            "Cancel": "Cancel",
-            "Create": "Create",
-            "Add": "Add",
-            "Edit": "Edit",
-            "Delete": "Delete",
-            "Update": "Update",
-            "Submit": "Submit",
-            "Back": "Back",
-            "View": "View",
-            "Details": "Details",
+        /* Transactions */
+        "My Transactions": "معاملاتي",
+        "Track every income and expense in one place.": "تابع كل دخل ومصروف في مكان واحد.",
+        "Add Transaction": "إضافة معاملة",
+        "Add your first transaction": "أضف أول معاملة لك",
+        "You don't have any transactions yet.": "ليس لديك أي معاملات بعد.",
+        "Add New Transaction": "إضافة معاملة جديدة",
+        "Record a new income or expense.": "سجّل دخلاً أو مصروفاً جديداً.",
+        "Back to Transactions": "العودة إلى المعاملات",
+        "Save Transaction": "حفظ المعاملة",
+        "Edit Transaction": "تعديل المعاملة",
+        "Update the details of this income or expense.": "حدّث تفاصيل هذا الدخل أو المصروف.",
+        "Update Transaction": "تحديث المعاملة",
+        "Delete Transaction": "حذف المعاملة",
 
-            "Monthly Budget": "Monthly Budget",
-            "Remaining Budget": "Remaining Budget",
-            "Budget": "Budget",
-            "Savings": "Savings",
-            "Goal": "Goal",
-            "Target Amount": "Target Amount",
-            "Current Amount": "Current Amount",
-            "Progress": "Progress",
-            "Recent Transactions": "Recent Transactions",
-            "No transactions found.": "No transactions found.",
-            "No categories found.": "No categories found.",
-            "No budgets found.": "No budgets found.",
-            "No savings goals found.": "No savings goals found.",
+        /* Categories */
+        "My Categories": "تصنيفاتي",
+        "Organize your income and expenses with custom categories.": "نظّم دخلك ومصروفاتك بتصنيفات مخصصة.",
+        "Add Category": "إضافة تصنيف",
+        "Add your first category": "أضف أول تصنيف لك",
+        "You don't have any categories yet.": "ليس لديك أي تصنيفات بعد.",
+        "Add New Category": "إضافة تصنيف جديد",
+        "Create a category to organize your income and expenses.": "أنشئ تصنيفاً لتنظيم دخلك ومصروفاتك.",
+        "Back to Categories": "العودة إلى التصنيفات",
+        "Save Category": "حفظ التصنيف",
+        "Edit Category": "تعديل التصنيف",
+        "Update the name or type of this category.": "حدّث اسم هذا التصنيف أو نوعه.",
+        "Update Category": "تحديث التصنيف",
+        "Delete Category": "حذف التصنيف",
 
-            "Pending": "Pending",
-            "In Progress": "In Progress",
-            "Completed": "Completed",
-            "Active": "Active",
-            "Inactive": "Inactive",
+        /* Dashboard */
+        "Financial Dashboard": "لوحة التحكم المالية",
+        "Total Income": "إجمالي الدخل",
+        "Total Expenses": "إجمالي المصروفات",
+        "Monthly Balance": "الرصيد الشهري",
+        "Monthly Budget": "الميزانية الشهرية",
+        "Budget Amount": "مبلغ الميزانية",
+        "Remaining": "المتبقي",
+        "Budget Usage": "استخدام الميزانية",
+        "You haven't created a budget for this month yet.": "لم تنشئ ميزانية لهذا الشهر بعد.",
+        "Create Budget": "إنشاء ميزانية",
+        "Add Goal": "إضافة هدف",
+        "You don't have any savings goals yet.": "ليس لديك أي أهداف ادخار بعد.",
+        "Recent Transactions": "أحدث المعاملات",
+        "View All Transactions": "عرض كل المعاملات",
+        "No transactions this month.": "لا توجد معاملات هذا الشهر.",
 
-            "Profile": "Profile",
-            "Update Profile": "Update Profile",
-            "Change Password": "Change Password",
-            "First Name": "First Name",
-            "Last Name": "Last Name",
-            "Phone": "Phone",
-            "Bio": "Bio",
-            "Avatar": "Avatar",
+        /* Budgets */
+        "My Budgets": "ميزانياتي",
+        "Monthly Budgets": "الميزانيات الشهرية",
+        "Set spending limits and watch your progress each month.": "حدّد حدود الإنفاق وتابع تقدمك كل شهر.",
+        "Add Budget": "إضافة ميزانية",
+        "Add your first budget": "أضف أول ميزانية لك",
+        "You don't have any budgets yet.": "ليس لديك أي ميزانيات بعد.",
+        "Budget Period": "فترة الميزانية",
+        "Budget": "الميزانية",
+        "Over budget": "تجاوز الميزانية",
+        "Near limit": "قريب من الحد",
+        "Create Monthly Budget": "إنشاء ميزانية شهرية",
+        "Set a spending limit for the month.": "حدّد حد الإنفاق للشهر.",
+        "Back to Budgets": "العودة إلى الميزانيات",
+        "Save Budget": "حفظ الميزانية",
+        "Update Budget": "تحديث الميزانية",
+        "Adjust the spending limit for this month.": "عدّل حد الإنفاق لهذا الشهر.",
+        "Delete Budget": "حذف الميزانية",
+        "Create Budget Title": "إنشاء ميزانية",
 
-            "Show password": "Show password",
-            "Hide password": "Hide password",
-            "Open navigation": "Open navigation",
-            "Close navigation": "Close navigation",
-            "Collapse Sidebar": "Collapse Sidebar",
-            "Expand Sidebar": "Expand Sidebar",
-            "Switch to dark mode": "Switch to dark mode",
-            "Switch to light mode": "Switch to light mode",
-            "Switch language": "Switch language",
+        /* Savings goals */
+        "My Savings Goals": "أهداف الادخار الخاصة بي",
+        "Track your progress toward everything you're saving for.": "تابع تقدمك نحو كل ما تدّخر من أجله.",
+        "Create Goal": "إنشاء هدف",
+        "Create your first goal": "أنشئ أول هدف لك",
+        "Active": "نشط",
+        "Completed": "مكتمل",
+        "Target Amount": "المبلغ المستهدف",
+        "Saved Amount": "المبلغ المدخر",
+        "Current Savings": "المدخرات الحالية",
+        "Target Date": "التاريخ المستهدف",
+        "Progress": "التقدم",
+        "Add Savings": "إضافة مدخرات",
+        "Put money toward this goal and move closer to your target.": "ضع مبلغاً نحو هذا الهدف واقترب من هدفك.",
+        "Create Savings Goal": "إنشاء هدف ادخار",
+        "Set a target and start saving toward it.": "حدّد هدفاً وابدأ الادخار من أجله.",
+        "Back to Goals": "العودة إلى الأهداف",
+        "Update Savings Goal": "تحديث هدف الادخار",
+        "Adjust the details of this goal.": "عدّل تفاصيل هذا الهدف.",
+        "Delete Savings Goal": "حذف هدف الادخار",
+        "Update Goal": "تحديث الهدف",
+        "Delete Goal": "حذف الهدف",
 
-            "Welcome back!": "Welcome back!",
-            "Something went wrong.": "Something went wrong.",
-            "Are you sure?": "Are you sure?",
-            "This field is required.": "This field is required."
-        },
+        /* Accounts */
+        "Login": "تسجيل الدخول",
+        "Welcome back to ExpenseMate!": "مرحباً بعودتك إلى ExpenseMate!",
+        "Username": "اسم المستخدم",
+        "Password": "كلمة المرور",
+        "Invalid username or password.": "اسم المستخدم أو كلمة المرور غير صحيحة.",
+        "Don't have an account?": "ليس لديك حساب؟",
+        "Register": "إنشاء حساب",
+        "Create Account": "إنشاء حساب",
+        "Please fill in this form to create an account.": "يرجى ملء هذا النموذج لإنشاء حساب.",
+        "Email": "البريد الإلكتروني",
+        "Confirm Password": "تأكيد كلمة المرور",
+        "Already have an account?": "لديك حساب بالفعل؟",
+        "Your account details and personal information.": "تفاصيل حسابك ومعلوماتك الشخصية.",
+        "Edit Profile": "تعديل الملف الشخصي",
+        "Bio": "نبذة تعريفية",
+        "No bio added yet.": "لم تتم إضافة نبذة بعد.",
+        "Update Profile": "تحديث الملف الشخصي",
+        "Change your bio or profile picture.": "غيّر نبذتك أو صورتك الشخصية.",
+        "Back to Profile": "العودة إلى الملف الشخصي",
+        "Avatar": "الصورة الشخصية",
+        "Profile Picture": "الصورة الشخصية",
 
-        ar: {
-            "ExpenseMate": "إكسبنس ميت",
-            "Main Menu": "القائمة الرئيسية",
-            "Financial Planning": "التخطيط المالي",
-            "Account": "الحساب",
-            "Dashboard": "لوحة التحكم",
-            "Transactions": "المعاملات",
-            "Categories": "التصنيفات",
-            "Budgets": "الميزانيات",
-            "Savings Goals": "أهداف الادخار",
-            "My Profile": "ملفي الشخصي",
-            "Logout": "تسجيل الخروج",
-            "Financial Management": "الإدارة المالية",
-            "AI Assistant": "المساعد الذكي",
-            "Welcome": "مرحباً",
-            "Welcome, ": "مرحباً، ",
-            "Close": "إغلاق",
+        /* AI assistant */
+        "ExpenseMate AI Assistant": "مساعد ExpenseMate الذكي",
+        "Ask me anything about managing your money.": "اسألني أي شيء عن إدارة أموالك.",
+        "ExpenseMate AI": "ExpenseMate الذكي",
+        "AI Response": "رد المساعد",
+        "Your Question": "سؤالك",
+        "Ask AI": "اسأل المساعد",
+        "Example: How can I reduce my monthly expenses?": "مثال: كيف يمكنني تقليل مصروفاتي الشهرية؟",
 
-            "Login": "تسجيل الدخول",
-            "Register": "إنشاء حساب",
-            "Sign In": "دخول",
-            "Sign Up": "إنشاء حساب",
-            "Username": "اسم المستخدم",
-            "Email": "البريد الإلكتروني",
-            "Password": "كلمة المرور",
-            "Confirm Password": "تأكيد كلمة المرور",
-            "Remember me": "تذكرني",
-            "Forgot Password?": "هل نسيت كلمة المرور؟",
-            "Don't have an account?": "ليس لديك حساب؟",
-            "Already have an account?": "لديك حساب بالفعل؟",
-
-            "Income": "الدخل",
-            "Expense": "المصروفات",
-            "Total Income": "إجمالي الدخل",
-            "Total Expenses": "إجمالي المصروفات",
-            "Monthly Balance": "الرصيد الشهري",
-            "Amount": "المبلغ",
-            "Date": "التاريخ",
-            "Description": "الوصف",
-            "Title": "العنوان",
-            "Category": "التصنيف",
-            "Type": "النوع",
-            "Actions": "الإجراءات",
-            "Status": "الحالة",
-            "Search": "بحث",
-            "Filter": "تصفية",
-            "All": "الكل",
-            "Save": "حفظ",
-            "Cancel": "إلغاء",
-            "Create": "إنشاء",
-            "Add": "إضافة",
-            "Edit": "تعديل",
-            "Delete": "حذف",
-            "Update": "تحديث",
-            "Submit": "إرسال",
-            "Back": "رجوع",
-            "View": "عرض",
-            "Details": "التفاصيل",
-
-            "Monthly Budget": "الميزانية الشهرية",
-            "Remaining Budget": "الميزانية المتبقية",
-            "Budget": "الميزانية",
-            "Savings": "المدخرات",
-            "Goal": "الهدف",
-            "Target Amount": "المبلغ المستهدف",
-            "Current Amount": "المبلغ الحالي",
-            "Progress": "التقدم",
-            "Recent Transactions": "أحدث المعاملات",
-            "No transactions found.": "لم يتم العثور على معاملات.",
-            "No categories found.": "لم يتم العثور على تصنيفات.",
-            "No budgets found.": "لم يتم العثور على ميزانيات.",
-            "No savings goals found.": "لم يتم العثور على أهداف ادخار.",
-
-            "Pending": "قيد الانتظار",
-            "In Progress": "قيد التنفيذ",
-            "Completed": "مكتمل",
-            "Active": "نشط",
-            "Inactive": "غير نشط",
-
-            "Profile": "الملف الشخصي",
-            "Update Profile": "تحديث الملف الشخصي",
-            "Change Password": "تغيير كلمة المرور",
-            "First Name": "الاسم الأول",
-            "Last Name": "اسم العائلة",
-            "Phone": "رقم الهاتف",
-            "Bio": "نبذة شخصية",
-            "Avatar": "الصورة الشخصية",
-
-            "Show password": "إظهار كلمة المرور",
-            "Hide password": "إخفاء كلمة المرور",
-            "Open navigation": "فتح القائمة",
-            "Close navigation": "إغلاق القائمة",
-            "Collapse Sidebar": "طي القائمة الجانبية",
-            "Expand Sidebar": "توسيع القائمة الجانبية",
-            "Switch to dark mode": "التبديل إلى الوضع الداكن",
-            "Switch to light mode": "التبديل إلى الوضع الفاتح",
-            "Switch language": "تغيير اللغة",
-
-            "Welcome back!": "مرحباً بعودتك!",
-            "Something went wrong.": "حدث خطأ ما.",
-            "Are you sure?": "هل أنت متأكد؟",
-            "This field is required.": "هذا الحقل مطلوب."
-        }
+        /* Common Django form labels (best effort; real labels come from forms.py) */
+        "Name": "الاسم",
+        "Category type": "نوع التصنيف",
+        "Month": "الشهر",
+        "Year": "السنة",
+        "Title": "العنوان",
+        "Target amount": "المبلغ المستهدف",
+        "Current amount": "المبلغ الحالي",
+        "Target date": "التاريخ المستهدف",
+        "Is completed": "مكتمل"
     };
 
-    /* ----------------------------------------------------------------------
-       Language helpers
-       ---------------------------------------------------------------------- */
-
-    function getLanguage() {
-        try {
-            var savedLanguage = localStorage.getItem(STORAGE_KEY);
-
-            if (savedLanguage === "ar" || savedLanguage === "en") {
-                return savedLanguage;
-            }
-        } catch (e) {
-            // Ignore storage errors.
-        }
-
-        return document.documentElement.getAttribute("lang") || DEFAULT_LANGUAGE;
-    }
-
-    function translateText(text, language) {
-        var dictionary = translations[language] || translations.en;
-        var trimmedText = text.trim();
-
-        if (!trimmedText) {
-            return text;
-        }
-
-        // Exact translation.
-        if (Object.prototype.hasOwnProperty.call(dictionary, trimmedText)) {
-            return text.replace(trimmedText, dictionary[trimmedText]);
-        }
-
-        // Preserve dynamic username after "Welcome, ".
-        if (language === "ar" && trimmedText.indexOf("Welcome, ") === 0) {
-            return text.replace("Welcome, ", "مرحباً، ");
-        }
-
-        return text;
-    }
+    /* Case-insensitive index, so "Target amount" also matches "Target Amount" */
+    var LOWER = {};
+    Object.keys(DICT).forEach(function (key) {
+        LOWER[key.toLowerCase()] = DICT[key];
+    });
 
     /* ----------------------------------------------------------------------
-       Translate text nodes
+       Patterns for text that contains dynamic values
        ---------------------------------------------------------------------- */
+    var PATTERNS = [
+        [/^Welcome, (.+)$/, "مرحباً، $1"],
+        [
+            /^Welcome back, (.+?)! Here's your financial summary for this month\.$/,
+            "مرحباً بعودتك، $1! إليك ملخصك المالي لهذا الشهر."
+        ],
+        [
+            /^Hi (.+?)! Ask me anything about managing your money, such as budgeting, saving or reducing your expenses\.$/,
+            "مرحباً $1! اسألني أي شيء عن إدارة أموالك، مثل الميزانية والادخار أو تقليل مصروفاتك."
+        ],
+        [/^([\d.,\-]+)% Used$/, "$1% مستخدم"],
+        [/^(.+) EGP$/, "$1 ج.م"],
+        [/^Are you sure you want to delete (.+)\?$/, "هل أنت متأكد أنك تريد حذف $1؟"]
+    ];
 
-    function translateTextNodes(language) {
-        var walker = document.createTreeWalker(
-            document.body,
-            NodeFilter.SHOW_TEXT,
-            {
-                acceptNode: function (node) {
-                    var parent = node.parentElement;
+    /* ----------------------------------------------------------------------
+       Translate one string. Returns null when there is no match.
+       ---------------------------------------------------------------------- */
+    function translate(text) {
+        var core = text.replace(/\s+/g, " ").replace(/\u2019/g, "'").trim();
 
-                    if (!parent) {
-                        return NodeFilter.FILTER_REJECT;
-                    }
+        if (!core) {
+            return null;
+        }
 
-                    var ignoredTags = [
-                        "SCRIPT",
-                        "STYLE",
-                        "NOSCRIPT",
-                        "TEXTAREA",
-                        "INPUT",
-                        "CODE",
-                        "PRE"
-                    ];
+        if (Object.prototype.hasOwnProperty.call(DICT, core)) {
+            return DICT[core];
+        }
 
-                    if (ignoredTags.indexOf(parent.tagName) !== -1) {
-                        return NodeFilter.FILTER_REJECT;
-                    }
+        var lower = core.toLowerCase();
 
-                    if (parent.closest("[data-no-translate]")) {
-                        return NodeFilter.FILTER_REJECT;
-                    }
+        if (Object.prototype.hasOwnProperty.call(LOWER, lower)) {
+            return LOWER[lower];
+        }
 
-                    return NodeFilter.FILTER_ACCEPT;
-                }
+        // Django labels end with a colon: "Amount:"
+        if (core.charAt(core.length - 1) === ":") {
+            var bare = core.slice(0, -1).trim().toLowerCase();
+
+            if (Object.prototype.hasOwnProperty.call(LOWER, bare)) {
+                return LOWER[bare] + ":";
             }
-        );
+        }
 
+        for (var i = 0; i < PATTERNS.length; i++) {
+            if (PATTERNS[i][0].test(core)) {
+                return core.replace(PATTERNS[i][0], PATTERNS[i][1]);
+            }
+        }
+
+        return null;
+    }
+
+    /* ----------------------------------------------------------------------
+       Apply to the page
+       ---------------------------------------------------------------------- */
+    var SKIP = "script, style, textarea, code, pre, [data-no-translate]";
+
+    function translateTextNodes() {
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
         var nodes = [];
         var node;
 
         while ((node = walker.nextNode())) {
-            nodes.push(node);
+            if (node.parentElement && !node.parentElement.closest(SKIP)) {
+                nodes.push(node);
+            }
         }
 
         nodes.forEach(function (textNode) {
-            var originalText = textNode.textContent;
+            var parts = textNode.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);
+            var result = translate(parts[2]);
 
-            if (!textNode.__expenseMateOriginal) {
-                textNode.__expenseMateOriginal = originalText;
+            if (result !== null) {
+                textNode.nodeValue = parts[1] + result + parts[3];
             }
-
-            textNode.textContent = translateText(
-                textNode.__expenseMateOriginal,
-                language
-            );
         });
     }
 
-    /* ----------------------------------------------------------------------
-       Translate attributes
-       ---------------------------------------------------------------------- */
+    function translateAttributes() {
+        var attributes = ["placeholder", "title", "aria-label", "alt"];
 
-    function translateAttributes(language) {
-        var dictionary = translations[language] || translations.en;
+        document.querySelectorAll("[placeholder], [title], [aria-label], [alt]").forEach(function (element) {
+            if (element.closest("[data-no-translate]")) {
+                return;
+            }
 
-        var attributes = [
-            "placeholder",
-            "title",
-            "aria-label"
-        ];
+            attributes.forEach(function (name) {
+                var value = element.getAttribute(name);
 
-        document.querySelectorAll("*").forEach(function (element) {
-            attributes.forEach(function (attribute) {
-                var value = element.getAttribute(attribute);
+                if (value) {
+                    var result = translate(value);
 
-                if (!value) {
-                    return;
-                }
-
-                var originalKey = "expenseMateOriginal" +
-                    attribute.replace(/-([a-z])/g, function (_, letter) {
-                        return letter.toUpperCase();
-                    });
-
-                if (!element.dataset[originalKey]) {
-                    element.dataset[originalKey] = value;
-                }
-
-                var originalValue = element.dataset[originalKey];
-
-                if (Object.prototype.hasOwnProperty.call(dictionary, originalValue)) {
-                    element.setAttribute(attribute, dictionary[originalValue]);
-                } else if (language === "en") {
-                    element.setAttribute(attribute, originalValue);
+                    if (result !== null) {
+                        element.setAttribute(name, result);
+                    }
                 }
             });
         });
     }
 
-    /* ----------------------------------------------------------------------
-       Translate elements using data-i18n attributes
-       ---------------------------------------------------------------------- */
+    function translateDocumentTitle() {
+        var parts = document.title.split(" | ");
+        var result = translate(parts[0]);
 
-    function translateMarkedElements(language) {
-        var dictionary = translations[language] || translations.en;
-
-        document.querySelectorAll("[data-i18n]").forEach(function (element) {
-            var key = element.getAttribute("data-i18n");
-
-            if (!key || !Object.prototype.hasOwnProperty.call(dictionary, key)) {
-                return;
-            }
-
-            if (!element.dataset.i18nOriginal) {
-                element.dataset.i18nOriginal = element.textContent;
-            }
-
-            element.textContent = dictionary[key];
-        });
-
-        document.querySelectorAll("[data-i18n-placeholder]").forEach(function (element) {
-            var key = element.getAttribute("data-i18n-placeholder");
-
-            if (key && Object.prototype.hasOwnProperty.call(dictionary, key)) {
-                element.setAttribute("placeholder", dictionary[key]);
-            }
-        });
+        if (result !== null) {
+            parts[0] = result;
+            document.title = parts.join(" | ");
+        }
     }
 
-    /* ----------------------------------------------------------------------
-       Update language button labels
-       ---------------------------------------------------------------------- */
-
-    function updateLanguageButtons(language) {
-        document.querySelectorAll("[data-lang-label]").forEach(function (label) {
-            label.textContent = language === "en" ? "العربية" : "English";
-        });
-
-        document.querySelectorAll("[data-lang-toggle]").forEach(function (button) {
-            var label = language === "en"
-                ? "Switch language"
-                : "تغيير اللغة";
-
-            button.setAttribute("aria-label", label);
-            button.setAttribute("title", label);
-        });
-    }
-
-    /* ----------------------------------------------------------------------
-       Apply language
-       ---------------------------------------------------------------------- */
-
-    function applyLanguage(language) {
-        if (language !== "ar" && language !== "en") {
-            language = DEFAULT_LANGUAGE;
-        }
-
-        var root = document.documentElement;
-
-        root.setAttribute("lang", language);
-        root.setAttribute("dir", language === "ar" ? "rtl" : "ltr");
-
-        var bootstrapCss = document.getElementById("bootstrapCss");
-
-        if (bootstrapCss) {
-            bootstrapCss.href = language === "ar"
-                ? "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
-                : "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css";
-        }
-
+    function run() {
         try {
-            localStorage.setItem(STORAGE_KEY, language);
+            translateTextNodes();
+            translateAttributes();
+            translateDocumentTitle();
         } catch (e) {
-            // Ignore storage errors.
+            /* Never break the page if translation fails. */
         }
-
-        translateTextNodes(language);
-        translateAttributes(language);
-        translateMarkedElements(language);
-        updateLanguageButtons(language);
-
-        document.dispatchEvent(
-            new CustomEvent("expensemate:language-changed", {
-                detail: { language: language }
-            })
-        );
     }
 
-    /* ----------------------------------------------------------------------
-       Public API - used by base.js
-       ---------------------------------------------------------------------- */
-
-    window.ExpenseMateI18n = {
-        getLanguage: getLanguage,
-        setLanguage: applyLanguage,
-        translate: function (key, language) {
-            language = language || getLanguage();
-
-            return (translations[language] || translations.en)[key] || key;
-        },
-        translatePage: function () {
-            applyLanguage(getLanguage());
-        },
-        translations: translations
-    };
-
-    /* ----------------------------------------------------------------------
-       Initial setup
-       ---------------------------------------------------------------------- */
-
-    document.addEventListener("DOMContentLoaded", function () {
-        applyLanguage(getLanguage());
-    });
-
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", run);
+    } else {
+        run();
+    }
 })();
