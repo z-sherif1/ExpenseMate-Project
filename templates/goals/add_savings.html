@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Savings{% endblock %}
+
+{% block content %}
+
+<div class="goal-form-page">
+
+    <div class="page-header">
+        <div>
+            <h2 class="page-title">Add Savings</h2>
+            <p class="page-subtitle">Put money toward this goal and move closer to your target.</p>
+        </div>
+
+        <a href="{% url 'goal_list' %}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back to Goals
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-7 col-xl-6">
+            <div class="card">
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="stat-icon">
+                            <i class="bi bi-bullseye"></i>
+                        </div>
+
+                        <h5 class="mb-0 text-break">{{ goal.title }}</h5>
+                    </div>
+
+                    <div class="row g-3 mb-4 pb-4 border-bottom">
+                        <div class="col-12 col-sm-4">
+                            <div class="stat-label">Target Amount</div>
+                            <div class="fw-semibold">{{ goal.target_amount }}</div>
+                        </div>
+
+                        <div class="col-12 col-sm-4">
+                            <div class="stat-label">Current Savings</div>
+                            <div class="fw-semibold amount-income">{{ goal.current_amount }}</div>
+                        </div>
+
+                        <div class="col-12 col-sm-4">
+                            <div class="stat-label">Remaining</div>
+                            <div class="fw-semibold">{{ goal.target_amount|floatformat:2 }}</div>
+                        </div>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-piggy-bank me-1"></i> Add Savings
+                            </button>
+
+                            <a href="{% url 'goal_list' %}" class="btn btn-secondary">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

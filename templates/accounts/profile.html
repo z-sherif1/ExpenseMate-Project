@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile | ExpenseMate{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">My Profile</h1>
+            <p class="page-subtitle">Your account details and personal information.</p>
+        </div>
+
+        <a href="{% url 'profile_update' %}" class="btn btn-primary">
+            <i class="bi bi-pencil-square me-1"></i> Edit Profile
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+            <div class="card">
+                <div class="card-body p-4">
+
+                    <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-4">
+
+                        {% if user_profile.avatar %}
+                            <img src="{{ user_profile.avatar.url }}"
+                                 alt="Profile Picture"
+                                 class="profile-avatar">
+                        {% else %}
+                            <div class="profile-avatar profile-avatar-placeholder" aria-hidden="true">
+                                {{ request.user.username|slice:":1"|upper }}
+                            </div>
+                        {% endif %}
+
+                        <div class="text-center text-sm-start flex-grow-1 min-w-0">
+                            <h2 class="h4 mb-1 text-break">{{ request.user.username }}</h2>
+                            <p class="text-muted mb-0 text-break">
+                                <i class="bi bi-envelope me-1"></i>{{ request.user.email }}
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="stat-label mb-1">Bio</div>
+                    <p class="mb-0">
+                        {{ user_profile.bio|default:"No bio added yet." }}
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

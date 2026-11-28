@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}AI Assistant{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/ai_assistant/chat.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="chat-page">
+
+    <div class="page-header">
+        <div>
+            <h2 class="page-title">ExpenseMate AI Assistant</h2>
+            <p class="page-subtitle">Ask me anything about managing your money.</p>
+        </div>
+    </div>
+
+    <div class="chat-shell card">
+
+        <div class="chat-messages">
+
+            <!-- Greeting -->
+            <div class="chat-message is-ai">
+                <div class="chat-avatar" aria-hidden="true">
+                    <i class="bi bi-stars"></i>
+                </div>
+                <div class="chat-bubble">
+                    <div class="chat-author">ExpenseMate AI</div>
+                    <p class="chat-text">
+                        Hi {{ request.user.username }}! Ask me anything about managing your money,
+                        such as budgeting, saving or reducing your expenses.
+                    </p>
+                </div>
+            </div>
+
+            {% if ai_response %}
+                <!-- AI response -->
+                <div class="chat-message is-ai">
+                    <div class="chat-avatar" aria-hidden="true">
+                        <i class="bi bi-stars"></i>
+                    </div>
+                    <div class="chat-bubble">
+                        <div class="chat-author">AI Response</div>
+                        <p class="chat-text">{{ ai_response }}</p>
+                    </div>
+                </div>
+            {% endif %}
+
+        </div>
+
+        <form method="POST" class="chat-form">
+            {% csrf_token %}
+
+            <label for="message" class="visually-hidden">Your Question</label>
+
+            <textarea
+                name="message"
+                id="message"
+                class="form-control chat-input"
+                rows="2"
+                placeholder="Example: How can I reduce my monthly expenses?"
+                required
+            ></textarea>
+
+            <button type="submit" class="btn btn-primary chat-send">
+                <i class="bi bi-send-fill me-1"></i>
+                <span>Ask AI</span>
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

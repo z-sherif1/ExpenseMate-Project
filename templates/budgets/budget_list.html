@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}My Budgets{% endblock %}
+
+{% block content %}
+<div class="budgets-page">
+
+    <div class="page-header">
+        <div>
+            <h2 class="page-title">Monthly Budgets</h2>
+            <p class="page-subtitle">Set spending limits and watch your progress each month.</p>
+        </div>
+
+        <a href="{% url 'budget_create' %}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i> Add Budget
+        </a>
+    </div>
+
+    <div class="row g-3">
+        {% for budget in budgets %}
+            <div class="col-12 col-lg-6">
+                <div class="card card-hover h-100">
+                    <div class="card-body d-flex flex-column">
+
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="stat-icon">
+                                    <i class="bi bi-calendar3"></i>
+                                </div>
+
+                                <div>
+                                    <div class="stat-label">Budget Period</div>
+                                    <h5 class="mb-0">{{ budget.month }}/{{ budget.year }}</h5>
+                                </div>
+                            </div>
+
+                            {% if budget.percentage > 100 %}
+                                <span class="badge badge-expense">
+                                    <i class="bi bi-exclamation-octagon me-1"></i>Over budget
+                                </span>
+                            {% elif budget.percentage >= 80 %}
+                                <span class="badge bg-warning-subtle text-warning-emphasis">
+                                    <i class="bi bi-exclamation-triangle me-1"></i>Near limit
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-sm-4">
+                                <div class="stat-label">Budget</div>
+                                <div class="fw-semibold">{{ budget.amount }} EGP</div>
+                            </div>
+
+                            <div class="col-12 col-sm-4">
+                                <div class="stat-label">Expenses</div>
+                                <div class="fw-semibold amount-expense">{{ budget.total_expenses }} EGP</div>
+                            </div>
+
+                            <div class="col-12 col-sm-4">
+                                <div class="stat-label">Remaining</div>
+                                <div class="fw-semibold {% if budget.percentage > 100 %}amount-expense{% else %}amount-income{% endif %}">{{ budget.remaining }} EGP</div>
+                            </div>
+                        </div>
+
+                        <div class="progress mb-2">
+                            <div class="progress-bar {% if budget.percentage > 100 %}bg-danger{% elif budget.percentage >= 80 %}bg-warning{% else %}bg-success{% endif %}"
+                                 role="progressbar"
+                                 style="width: {% if budget.percentage > 100 %}100{% else %}{{ budget.percentage }}{% endif %}%">
+                            </div>
+                        </div>
+
+                        <p class="text-muted small mb-3">{{ budget.percentage|floatformat:1 }}% Used</p>
+
+                        <div class="d-flex flex-wrap gap-2 mt-auto">
+                            <a href="{% url 'budget_update' budget.pk %}"
+                               class="btn btn-warning btn-sm">
+                                <i class="bi bi-pencil-square me-1"></i>Edit
+                            </a>
+
+                            <a href="{% url 'budget_delete' budget.pk %}"
+                               class="btn btn-danger btn-sm">
+                                <i class="bi bi-trash3 me-1"></i>Delete
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="card">
+                    <div class="empty-state">
+                        <i class="bi bi-wallet2"></i>
+                        <p class="mb-3">You don't have any budgets yet.</p>
+                        <a href="{% url 'budget_create' %}" class="btn btn-primary">
+                            <i class="bi bi-plus-lg me-1"></i> Add your first budget
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

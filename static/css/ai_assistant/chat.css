@@ -1,0 +1,226 @@
+/* ==========================================================================
+   ExpenseMate - AI Assistant chat page
+   Works with the design tokens defined in static/css/base.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Page and chat container
+   -------------------------------------------------------------------------- */
+.chat-page {
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.chat-shell {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 260px);
+    min-height: 420px;
+    max-height: 720px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--em-radius-lg);
+}
+
+.chat-shell:hover {
+    box-shadow: var(--em-shadow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   2. Messages area
+   -------------------------------------------------------------------------- */
+.chat-messages {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    overflow-y: auto;
+    background:
+        radial-gradient(circle at top right, rgba(244, 91, 145, 0.05), transparent 45%),
+        var(--em-cream);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(36, 75, 60, 0.25) transparent;
+}
+
+.chat-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 85%;
+    animation: em-fade-up 0.4s var(--em-ease) both;
+}
+
+.chat-message:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+/* AI messages (left) */
+.chat-message.is-ai {
+    align-self: flex-start;
+}
+
+/* User messages (right) - ready for use if the page ever shows them */
+.chat-message.is-user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+/* --------------------------------------------------------------------------
+   3. Avatar and bubbles
+   -------------------------------------------------------------------------- */
+.chat-avatar {
+    position: relative;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--em-forest);
+    color: var(--em-cream);
+    font-size: 17px;
+}
+
+.chat-avatar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--em-pink);
+    border: 2px solid var(--em-cream);
+}
+
+.chat-bubble {
+    min-width: 0;
+    padding: 12px 16px;
+    background: var(--em-white);
+    border: 1px solid var(--em-border);
+    border-radius: 4px var(--em-radius) var(--em-radius) var(--em-radius);
+    box-shadow: var(--em-shadow-sm);
+}
+
+.chat-message.is-user .chat-bubble {
+    background: var(--em-forest);
+    border-color: var(--em-forest);
+    color: var(--em-cream);
+    border-radius: var(--em-radius) 4px var(--em-radius) var(--em-radius);
+}
+
+.chat-author {
+    margin-bottom: 4px;
+    color: var(--em-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.chat-message.is-user .chat-author {
+    color: rgba(248, 243, 231, 0.7);
+}
+
+.chat-text {
+    margin: 0;
+    color: var(--em-text);
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.chat-message.is-user .chat-text {
+    color: var(--em-cream);
+}
+
+/* --------------------------------------------------------------------------
+   4. Input area
+   -------------------------------------------------------------------------- */
+.chat-form {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 16px 20px;
+    background: var(--em-white);
+    border-top: 1px solid var(--em-border);
+}
+
+.chat-form textarea.chat-input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    min-height: 52px;
+    max-height: 160px;
+    resize: none;
+    border-radius: var(--em-radius);
+    background: var(--em-cream);
+    padding: 0.75rem 1rem;
+}
+
+.chat-form textarea.chat-input:focus {
+    background: var(--em-white);
+}
+
+.chat-send {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    padding: 0 1.4rem;
+    border-radius: var(--em-radius);
+}
+
+.chat-send i {
+    transition: transform var(--em-fast) var(--em-ease);
+}
+
+.chat-send:hover i {
+    transform: translateX(3px) rotate(-8deg);
+}
+
+/* --------------------------------------------------------------------------
+   5. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+
+    .chat-shell {
+        height: calc(100vh - 230px);
+        min-height: 400px;
+    }
+
+    .chat-messages {
+        padding: 16px;
+    }
+
+    .chat-message {
+        max-width: 100%;
+    }
+
+    .chat-form {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+    }
+
+    .chat-send {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .chat-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+    }
+
+    .chat-bubble {
+        padding: 10px 14px;
+    }
+}

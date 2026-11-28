@@ -1,0 +1,296 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <!-- Header -->
+    <div class="page-header">
+        <div>
+            <h2 class="page-title">Financial Dashboard</h2>
+            <p class="page-subtitle">
+                Welcome back, {{ request.user.username }}!
+                Here's your financial summary for this month.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Financial Summary -->
+    <div class="row g-3 mb-4">
+
+        <!-- Income -->
+        <div class="col-12 col-md-4">
+            <div class="card card-hover h-100">
+                <div class="stat-card">
+                    <div class="stat-icon is-income">
+                        <i class="bi bi-arrow-down-left"></i>
+                    </div>
+                    <div>
+                        <div class="stat-label">Total Income</div>
+                        <div class="stat-value amount-income">
+                            {{ total_income|floatformat:2 }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expenses -->
+        <div class="col-12 col-md-4">
+            <div class="card card-hover h-100">
+                <div class="stat-card">
+                    <div class="stat-icon is-expense">
+                        <i class="bi bi-arrow-up-right"></i>
+                    </div>
+                    <div>
+                        <div class="stat-label">Total Expenses</div>
+                        <div class="stat-value amount-expense">
+                            {{ total_expenses|floatformat:2 }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Balance -->
+        <div class="col-12 col-md-4">
+            <div class="card card-hover h-100">
+                <div class="stat-card">
+                    <div class="stat-icon {% if balance >= 0 %}{% else %}is-expense{% endif %}">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+                    <div>
+                        <div class="stat-label">Monthly Balance</div>
+                        <div class="stat-value {% if balance >= 0 %}amount-income{% else %}amount-expense{% endif %}">
+                            {{ balance|floatformat:2 }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Monthly Budget -->
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0 fs-5">Monthly Budget</h4>
+                <i class="bi bi-pie-chart text-muted fs-5"></i>
+            </div>
+
+            {% if budget %}
+
+                <div class="row g-3 mb-3">
+
+                    <div class="col-12 col-sm-4">
+                        <div class="stat-label">Budget Amount</div>
+                        <div class="fs-5 fw-semibold">{{ budget.amount|floatformat:2 }}</div>
+                    </div>
+
+                    <div class="col-12 col-sm-4">
+                        <div class="stat-label">Expenses</div>
+                        <div class="fs-5 fw-semibold amount-expense">
+                            {{ budget_expenses|floatformat:2 }}
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-4">
+                        <div class="stat-label">Remaining</div>
+                        <div class="fs-5 fw-semibold {% if budget_remaining >= 0 %}amount-income{% else %}amount-expense{% endif %}">
+                            {{ budget_remaining|floatformat:2 }}
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="stat-label">Budget Usage</span>
+                    <span class="fw-semibold">{{ budget_percentage }}%</span>
+                </div>
+
+                <div class="progress">
+                    <div
+                        class="progress-bar {% if budget_percentage > 100 %}bg-danger{% elif budget_percentage >= 80 %}bg-warning{% else %}bg-success{% endif %}"
+                        role="progressbar"
+                        style="width: {% if budget_percentage > 100 %}100{% else %}{{ budget_percentage }}{% endif %}%"
+                    >
+                    </div>
+                </div>
+
+            {% else %}
+
+                <div class="empty-state py-4">
+                    <i class="bi bi-wallet2"></i>
+                    <p class="mb-3">
+                        You haven't created a budget for this month yet.
+                    </p>
+
+                    <a href="{% url 'budget_create' %}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-plus-lg me-1"></i> Create Budget
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+
+    <!-- Savings Goals -->
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0 fs-5">Savings Goals</h4>
+
+                <a href="{% url 'goal_create' %}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i> Add Goal
+                </a>
+            </div>
+
+            <div class="row g-3">
+                {% for goal in goals %}
+
+                    <div class="col-12 col-md-6">
+                        <div class="goal-item p-3 rounded-3 border h-100">
+
+                            <div class="d-flex justify-content-between align-items-center gap-2">
+                                <strong class="text-break">{{ goal.title }}</strong>
+
+                                <span class="badge badge-income">
+                                    {{ goal.percentage }}%
+                                </span>
+                            </div>
+
+                            <p class="text-muted small mt-1 mb-2">
+                                {{ goal.current_amount|floatformat:2 }}
+                                / {{ goal.target_amount|floatformat:2 }}
+                            </p>
+
+                            <div class="progress">
+                                <div
+                                    class="progress-bar bg-success"
+                                    role="progressbar"
+                                    style="width: {{ goal.percentage }}%"
+                                >
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                {% empty %}
+
+                    <div class="col-12">
+                        <div class="empty-state py-4">
+                            <i class="bi bi-bullseye"></i>
+                            <p class="mb-0">You don't have any savings goals yet.</p>
+                        </div>
+                    </div>
+
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Recent Transactions -->
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0 fs-5">Recent Transactions</h4>
+
+                <a href="{% url 'transaction_list' %}" class="btn btn-outline-primary btn-sm">
+                    View All Transactions
+                </a>
+            </div>
+
+            {% if recent_transactions %}
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover">
+
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for transaction in recent_transactions %}
+
+                                <tr>
+
+                                    <td>{{ transaction.description|default:"-" }}</td>
+
+                                    <td>
+                                        {% if transaction.category %}
+                                            <span class="fw-semibold">{{ transaction.category.name }}</span>
+                                        {% else %}
+                                            <span class="text-muted">Uncategorized</span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if transaction.category.category_type == 'INCOME' %}
+                                            <span class="amount-income">+{{ transaction.amount|floatformat:2 }}</span>
+                                        {% else %}
+                                            <span class="amount-expense">-{{ transaction.amount|floatformat:2 }}</span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td class="text-nowrap">{{ transaction.date }}</td>
+
+                                    <td>
+                                        {% if transaction.category.category_type == 'INCOME' %}
+                                            <span class="badge badge-income">
+                                                <i class="bi bi-arrow-down-left me-1"></i>Income
+                                            </span>
+                                        {% else %}
+                                            <span class="badge badge-expense">
+                                                <i class="bi bi-arrow-up-right me-1"></i>Expense
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state py-4">
+                    <i class="bi bi-receipt"></i>
+                    <p class="mb-0">No transactions this month.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

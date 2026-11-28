@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}My Transactions{% endblock %}
+
+{% block content %}
+<div class="transactions-page">
+
+    <div class="page-header">
+        <div>
+            <h2 class="page-title">My Transactions</h2>
+            <p class="page-subtitle">Track every income and expense in one place.</p>
+        </div>
+
+        <a href="{% url 'transaction_create' %}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i> Add Transaction
+        </a>
+    </div>
+
+    {% if transactions %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for transaction in transactions %}
+                        <tr>
+                            <td>
+                                <span class="fw-semibold">{{ transaction.category.name|default:"No Category" }}</span>
+                            </td>
+
+                            <td>
+                                {% if transaction.category.category_type == 'INCOME' %}
+                                    <span class="badge badge-income">
+                                        <i class="bi bi-arrow-down-left me-1"></i>Income
+                                    </span>
+                                {% else %}
+                                    <span class="badge badge-expense">
+                                        <i class="bi bi-arrow-up-right me-1"></i>Expense
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if transaction.category.category_type == 'INCOME' %}
+                                    <span class="amount-income">+{{ transaction.amount }}</span>
+                                {% else %}
+                                    <span class="amount-expense">-{{ transaction.amount }}</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-nowrap">{{ transaction.date }}</td>
+                            <td class="text-muted">{{ transaction.description|default:"-" }}</td>
+
+                            <td class="text-end text-nowrap">
+                                <a href="{% url 'transaction_update' transaction.pk %}"
+                                   class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil-square me-1"></i>Edit
+                                </a>
+
+                                <a href="{% url 'transaction_delete' transaction.pk %}"
+                                   class="btn btn-sm btn-danger">
+                                    <i class="bi bi-trash3 me-1"></i>Delete
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="card">
+            <div class="empty-state">
+                <i class="bi bi-receipt"></i>
+                <p class="mb-3">You don't have any transactions yet.</p>
+                <a href="{% url 'transaction_create' %}" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1"></i> Add your first transaction
+                </a>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
