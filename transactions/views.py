@@ -112,3 +112,53 @@ class TransactionDeleteView(LoginRequiredMixin, DeleteView):
     def get_queryset(self):
         return Transaction.objects.filter(user=self.request.user)
 
+
+
+# Receipt scanning (Gemini)
+
+import io
+
+from django.http import JsonResponse
+from django.views import View
+from PIL import Image, UnidentifiedImageError
+
+from .receipt_scanner import ReceiptScanError, scan_receipt, ALLOWED_MIME_TYPES, MAX_IMAGE_BYTES
+
+
+class ReceiptScanView(LoginRequiredMixin, View):
+    """POST a receipt photo, get suggested transaction fields back as JSON.
+
+    Nothing is saved: the user reviews the filled form and submits it.
+    The uploaded image is not stored.
+    """
+
+    def post(self, request):
+        upload = request.FILES.get('receipt')
+        if upload is None:
+            return JsonResponse({'error': 'No image uploaded.'}, status=400)
+        if upload.size > MAX_IMAGE_BYTES:
+            return JsonResponse({'error': 'Image is larger than 5 MB.'}, status=400)
+
+        data = upload.read()
+        try:
+            with Image.open(io.BytesIO(data)) as img:
+                mime_type = Image.MIME.get(img.format)
+        except (UnidentifiedImageError, OSError):
+            return JsonResponse({'error': 'That file is not an image.'}, status=400)
+        if mime_type not in ALLOWED_MIME_TYPES:
+            return JsonResponse({'error': 'Use a JPG, PNG or WEBP image.'}, status=400)
+
+        categories = list(
+            Category.objects.filter(user=request.user, category_type='EXPENSE')
+            .values_list('name', flat=True)
+        )
+        try:
+            result = scan_receipt(data, mime_type, categories)
+        except ReceiptScanError as exc:
+            return JsonResponse({'error': str(exc)}, status=exc.status)
+
+        category = Category.objects.filter(
+            user=request.user, category_type='EXPENSE', name=result['category']
+        ).first() if result['category'] else None
+        result['category_id'] = category.pk if category else None
+        return JsonResponse(result)
