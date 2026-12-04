@@ -1,0 +1,112 @@
+/* --------------------------------------------------------------------------
+   8. Forms
+   Rules for plain Django inputs use :where() so they have very low
+   specificity. This lets Bootstrap's .input-group size inputs correctly.
+   -------------------------------------------------------------------------- */
+label,
+.form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--em-heading);
+}
+
+.form-control,
+.form-select,
+:where(.page-content form) input:where(:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="hidden"]):not([type="file"])),
+:where(.page-content form) select,
+:where(.page-content form) textarea {
+    display: block;
+    padding: 0.6rem 0.85rem;
+    font-size: 15px;
+    color: var(--em-text);
+    background-color: var(--em-input-bg);
+    border: 1px solid var(--em-border);
+    border-radius: var(--em-radius-sm);
+    transition: border-color var(--em-fast) var(--em-ease), box-shadow var(--em-fast) var(--em-ease);
+}
+
+:where(.page-content form) input:where(:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="hidden"]):not([type="file"])),
+:where(.page-content form) select,
+:where(.page-content form) textarea {
+    width: 100%;
+}
+
+.form-control:focus,
+.form-select:focus,
+:where(.page-content form) input:focus,
+:where(.page-content form) select:focus,
+:where(.page-content form) textarea:focus {
+    outline: none;
+    border-color: var(--em-accent);
+    box-shadow: 0 0 0 4px rgba(36, 75, 60, 0.12);
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus,
+[data-theme="dark"] :where(.page-content form) input:focus,
+[data-theme="dark"] :where(.page-content form) select:focus,
+[data-theme="dark"] :where(.page-content form) textarea:focus {
+    box-shadow: 0 0 0 4px rgba(143, 208, 174, 0.18);
+}
+
+.form-control::placeholder {
+    color: var(--em-placeholder);
+}
+
+.page-content form input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    color: var(--em-text);
+    border: 1px dashed var(--em-border);
+    border-radius: var(--em-radius-sm);
+    background: var(--em-surface-2);
+}
+
+.page-content form input[type="checkbox"],
+.form-check-input {
+    accent-color: var(--em-primary);
+}
+
+.form-check-input:checked {
+    background-color: var(--em-primary);
+    border-color: var(--em-primary);
+}
+
+/* Django form.as_p spacing */
+.page-content form p {
+    margin-bottom: 16px;
+}
+
+.page-content form p label {
+    display: block;
+}
+
+.helptext,
+.form-text,
+form small {
+    display: block;
+    margin-top: 4px;
+    color: var(--em-muted);
+    font-size: 12.5px;
+}
+
+.errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 6px 0;
+    color: var(--em-expense);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.invalid-feedback {
+    color: var(--em-expense);
+}
+
+/* Password show/hide button inside an input group */
+.input-group > .btn {
+    transform: none;
+}

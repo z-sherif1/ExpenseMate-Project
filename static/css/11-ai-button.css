@@ -1,0 +1,68 @@
+/* --------------------------------------------------------------------------
+   12. Floating AI Assistant button
+   -------------------------------------------------------------------------- */
+.ai-fab {
+    position: fixed;
+    inset-inline-end: 24px;
+    bottom: 24px;
+    z-index: 1010;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--em-forest);
+    color: var(--em-cream);
+    font-size: 25px;
+    box-shadow: var(--em-shadow-lg);
+    animation: em-fab-in 0.6s var(--em-ease) 0.4s both;
+    transition: transform var(--em-base) var(--em-ease),
+                background var(--em-fast) var(--em-ease),
+                box-shadow var(--em-base) var(--em-ease);
+}
+
+.ai-fab:hover {
+    background: var(--em-forest-deep);
+    color: var(--em-white);
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 16px 36px rgba(24, 56, 45, 0.28);
+}
+
+.ai-fab:active {
+    transform: scale(0.96);
+}
+
+.ai-fab-dot {
+    position: absolute;
+    top: 9px;
+    inset-inline-end: 9px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--em-pink);
+    border: 2px solid var(--em-forest);
+}
+
+.ai-fab-tooltip {
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translate(6px, -50%);
+    padding: 6px 12px;
+    border-radius: var(--em-radius-sm);
+    background: var(--em-forest-deep);
+    color: var(--em-cream);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--em-fast) var(--em-ease), transform var(--em-fast) var(--em-ease);
+}
+
+.ai-fab:hover .ai-fab-tooltip,
+.ai-fab:focus-visible .ai-fab-tooltip {
+    opacity: 1;
+    transform: translate(0, -50%);
+}

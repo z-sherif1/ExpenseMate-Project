@@ -1,0 +1,22 @@
+/* --------------------------------------------------------------------------
+   11. Empty states and modals
+   -------------------------------------------------------------------------- */
+.empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--em-muted);
+}
+
+.empty-state i {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 42px;
+    color: var(--em-accent);
+    opacity: 0.55;
+}
+
+.modal-content {
+    border: none;
+    border-radius: var(--em-radius-lg);
+    box-shadow: var(--em-shadow-lg);
+}

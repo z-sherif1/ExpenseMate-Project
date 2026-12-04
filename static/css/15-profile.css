@@ -1,0 +1,26 @@
+/* --------------------------------------------------------------------------
+   16. Profile
+   -------------------------------------------------------------------------- */
+.min-w-0 {
+    min-width: 0;
+}
+
+.profile-avatar {
+    flex: 0 0 auto;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--em-surface);
+    box-shadow: 0 0 0 2px var(--em-primary), var(--em-shadow);
+}
+
+.profile-avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--em-forest);
+    color: var(--em-cream);
+    font-size: 44px;
+    font-weight: 700;
+}

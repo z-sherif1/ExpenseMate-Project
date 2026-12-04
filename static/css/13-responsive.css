@@ -1,0 +1,109 @@
+/* --------------------------------------------------------------------------
+   14. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+
+    /* Sidebar becomes an off-canvas drawer */
+    .sidebar,
+    body.sidebar-collapsed .sidebar {
+        width: min(290px, 85vw);
+        transform: translateX(-100%);
+        box-shadow: none;
+    }
+
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+        box-shadow: var(--em-shadow-lg);
+    }
+
+    body.sidebar-open .sidebar-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+    }
+
+    /* The desktop collapse button is not needed in the drawer */
+    .sidebar-toggle {
+        display: none;
+    }
+
+    /* Undo the desktop collapsed state inside the drawer */
+    body.sidebar-collapsed .brand-text,
+    body.sidebar-collapsed .sidebar a span,
+    body.sidebar-collapsed .logout-btn span {
+        display: inline;
+    }
+
+    body.sidebar-collapsed .section-title span {
+        display: inline;
+    }
+
+    body.sidebar-collapsed .section-title {
+        height: auto;
+        margin: 22px 12px 8px;
+        background: none;
+    }
+
+    body.sidebar-collapsed .sidebar .brand {
+        justify-content: flex-start;
+        padding: 4px 8px;
+    }
+
+    body.sidebar-collapsed .sidebar a:not(.brand),
+    body.sidebar-collapsed .logout-btn {
+        justify-content: flex-start;
+        padding: 11px 14px;
+    }
+
+    .main-content,
+    body.sidebar-collapsed .main-content {
+        margin-inline-start: 0;
+        padding: 16px 16px 96px;
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .topbar-welcome {
+        display: none;
+    }
+
+    .topbar-user .tool-btn-text [data-lang-label] {
+        display: none;
+    }
+
+    .page-title {
+        font-size: 22px;
+    }
+
+    .card-body {
+        padding: 18px;
+    }
+
+    .guest-content {
+        margin: 56px auto 16px;
+        padding: 12px;
+    }
+
+    .guest-content .page-content {
+        padding: 22px;
+    }
+
+    .ai-fab {
+        inset-inline-end: 16px;
+        bottom: 16px;
+        width: 54px;
+        height: 54px;
+    }
+
+    .ai-fab-tooltip {
+        display: none;
+    }
+}
