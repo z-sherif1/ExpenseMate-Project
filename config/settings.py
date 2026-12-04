@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # 3rd pary apps
     'rest_framework',
+    'rest_framework.authtoken',
     # local apps
     'accounts',
     'transactions',
@@ -46,6 +47,7 @@ INSTALLED_APPS = [
     'goals',
     'dashboard',
     'ai_assistant',
+    'api',
 ]
 
 MIDDLEWARE = [
@@ -128,6 +130,17 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+
+# Django REST Framework
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+}
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
