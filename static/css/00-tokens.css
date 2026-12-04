@@ -1,0 +1,118 @@
+/* ==========================================================================
+   ExpenseMate - Global Design System
+   Butter Cream + Forest Green + Hot Pink
+   Light theme (default), dark theme, and right-to-left (Arabic) support
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+    color-scheme: light;
+
+    /* Brand palette (fixed, same in both themes) */
+    --em-cream: #F8F3E7;
+    --em-cream-deep: #F1EAD8;
+    --em-forest: #244B3C;
+    --em-forest-deep: #18382D;
+    --em-pink: #F45B91;
+    --em-pink-soft: #FCE4EC;
+    --em-white: #FFFFFF;
+
+    /* Theme tokens (light) */
+    --em-bg: #F8F3E7;
+    --em-surface: #FFFFFF;
+    --em-surface-2: #F8F3E7;
+    --em-input-bg: #FFFFFF;
+    --em-track: #F1EAD8;
+    --em-topbar-bg: rgba(255, 255, 255, 0.88);
+    --em-text: #26352E;
+    --em-muted: #829087;
+    --em-border: #E8E4D9;
+    --em-heading: #18382D;
+    --em-accent: #244B3C;
+    --em-primary: #244B3C;
+    --em-primary-hover: #18382D;
+    --em-bar: #244B3C;
+    --em-placeholder: #B0B8B2;
+    --em-forest-soft: #E3EDE7;
+    --em-sidebar-from: #244B3C;
+    --em-sidebar-to: #18382D;
+
+    /* Semantic */
+    --em-income: #2E7D5B;
+    --em-income-soft: #E1F1E8;
+    --em-expense: #C2415D;
+    --em-expense-soft: #FBE7EC;
+    --em-warning: #C98A1B;
+    --em-warning-soft: #FBF0D5;
+
+    /* Radius */
+    --em-radius-sm: 10px;
+    --em-radius: 16px;
+    --em-radius-lg: 22px;
+    --em-radius-pill: 999px;
+
+    /* Shadows */
+    --em-shadow-sm: 0 1px 2px rgba(24, 56, 45, 0.05), 0 2px 8px rgba(24, 56, 45, 0.04);
+    --em-shadow: 0 4px 16px rgba(24, 56, 45, 0.08);
+    --em-shadow-lg: 0 12px 32px rgba(24, 56, 45, 0.16);
+
+    /* Layout */
+    --em-sidebar-width: 260px;
+    --em-sidebar-collapsed: 84px;
+
+    /* Motion */
+    --em-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --em-fast: 0.18s;
+    --em-base: 0.3s;
+
+    /* Typography */
+    --em-font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+
+    /* Bootstrap overrides */
+    --bs-body-bg: var(--em-bg);
+    --bs-body-color: var(--em-text);
+    --bs-body-font-family: var(--em-font);
+    --bs-border-color: var(--em-border);
+    --bs-link-color: var(--em-accent);
+    --bs-link-hover-color: var(--em-heading);
+    --bs-secondary-color: var(--em-muted);
+    --bs-emphasis-color: var(--em-text);
+}
+
+/* Dark theme: only the theme tokens change */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --em-bg: #121B17;
+    --em-surface: #1B2822;
+    --em-surface-2: #223029;
+    --em-input-bg: #16221D;
+    --em-track: #2A3A32;
+    --em-topbar-bg: rgba(27, 40, 34, 0.88);
+    --em-text: #E7E2D3;
+    --em-muted: #9AA89F;
+    --em-border: #2C3C34;
+    --em-heading: #F3EEDD;
+    --em-accent: #8FD0AE;
+    --em-primary: #2F6A52;
+    --em-primary-hover: #3A7C61;
+    --em-bar: #4FB383;
+    --em-placeholder: #6F7D75;
+    --em-forest-soft: rgba(143, 208, 174, 0.14);
+    --em-sidebar-from: #1B3A2E;
+    --em-sidebar-to: #0F241C;
+    --em-pink-soft: rgba(244, 91, 145, 0.18);
+
+    --em-income: #5CCB98;
+    --em-income-soft: rgba(92, 203, 152, 0.16);
+    --em-expense: #F28BA3;
+    --em-expense-soft: rgba(244, 91, 145, 0.16);
+    --em-warning: #E0A83A;
+    --em-warning-soft: rgba(224, 168, 58, 0.16);
+
+    --em-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+    --em-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --em-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+}

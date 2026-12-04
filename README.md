@@ -118,7 +118,9 @@ ExpenseMate/
 ├── templates/
 │
 ├── static/
-│   ├── css/
+│   ├── css/            # split by section, loaded in numeric order from templates/base.html
+│   │   ├── 00-tokens.css ... 17-rtl.css
+│   │   └── ai_assistant/chat.css
 │   └── js/
 │
 ├── manage.py

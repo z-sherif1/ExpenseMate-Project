@@ -1,0 +1,77 @@
+/* --------------------------------------------------------------------------
+   17. Dark theme component adjustments
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] .alert-success {
+    border-color: rgba(92, 203, 152, 0.3);
+    color: #8FE0B8;
+}
+
+[data-theme="dark"] .alert-danger {
+    border-color: rgba(244, 91, 145, 0.3);
+    color: #F6A9BC;
+}
+
+[data-theme="dark"] .alert-warning {
+    border-color: rgba(224, 168, 58, 0.3);
+    color: #F0C46A;
+}
+
+[data-theme="dark"] .alert-info,
+[data-theme="dark"] .alert-debug {
+    border-color: rgba(143, 208, 174, 0.3);
+}
+
+[data-theme="dark"] .btn-warning {
+    --bs-btn-border-color: rgba(224, 168, 58, 0.4);
+    --bs-btn-color: #F0C46A;
+    --bs-btn-hover-bg: rgba(224, 168, 58, 0.26);
+    --bs-btn-hover-border-color: rgba(224, 168, 58, 0.4);
+    --bs-btn-hover-color: #F7D98F;
+    --bs-btn-active-bg: rgba(224, 168, 58, 0.26);
+    --bs-btn-active-border-color: rgba(224, 168, 58, 0.4);
+    --bs-btn-active-color: #F7D98F;
+}
+
+[data-theme="dark"] .btn-info {
+    --bs-btn-hover-bg: rgba(143, 208, 174, 0.24);
+    --bs-btn-hover-border-color: rgba(143, 208, 174, 0.24);
+}
+
+[data-theme="dark"] .btn-primary {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Chat page (static/css/ai_assistant/chat.css loads after this file,
+   so these selectors are one level more specific). */
+[data-theme="dark"] .chat-messages {
+    background:
+        radial-gradient(circle at top right, rgba(244, 91, 145, 0.07), transparent 45%),
+        var(--em-bg);
+}
+
+[data-theme="dark"] .chat-bubble {
+    background: var(--em-surface);
+    border-color: var(--em-border);
+}
+
+[data-theme="dark"] .chat-form {
+    background: var(--em-surface);
+    border-top-color: var(--em-border);
+}
+
+[data-theme="dark"] .chat-form textarea.chat-input {
+    background: var(--em-input-bg);
+}
+
+[data-theme="dark"] .chat-form textarea.chat-input:focus {
+    background: var(--em-input-bg);
+}
+
+[data-theme="dark"] .chat-avatar::after {
+    border-color: var(--em-bg);
+}
+
+[data-theme="dark"] .chat-message.is-user .chat-bubble {
+    background: var(--em-primary);
+    border-color: var(--em-primary);
+}

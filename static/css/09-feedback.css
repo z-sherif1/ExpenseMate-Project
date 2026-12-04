@@ -1,0 +1,90 @@
+/* --------------------------------------------------------------------------
+   10. Alerts, badges, progress
+   -------------------------------------------------------------------------- */
+.alert {
+    border: 1px solid transparent;
+    border-radius: var(--em-radius-sm);
+    padding: 12px 16px;
+    font-weight: 500;
+    box-shadow: var(--em-shadow-sm);
+}
+
+.alert-success {
+    background: var(--em-income-soft);
+    border-color: #BFDECD;
+    color: #1F5C41;
+}
+
+.alert-danger {
+    background: var(--em-expense-soft);
+    border-color: #F2C3CE;
+    color: #8F2A41;
+}
+
+.alert-warning {
+    background: var(--em-warning-soft);
+    border-color: #EBD59A;
+    color: #7A5209;
+}
+
+.alert-info,
+.alert-debug {
+    background: var(--em-forest-soft);
+    border-color: #C9DDD1;
+    color: var(--em-accent);
+}
+
+.badge {
+    border-radius: var(--em-radius-pill);
+    font-weight: 600;
+    padding: 0.4em 0.8em;
+}
+
+.bg-success {
+    background-color: var(--em-income) !important;
+}
+
+.bg-danger {
+    background-color: var(--em-expense) !important;
+}
+
+.bg-primary {
+    background-color: var(--em-primary) !important;
+    color: #FFFFFF !important;
+}
+
+.badge-income {
+    background: var(--em-income-soft);
+    color: var(--em-income);
+}
+
+.badge-expense {
+    background: var(--em-expense-soft);
+    color: var(--em-expense);
+}
+
+.progress {
+    height: 10px;
+    background: var(--em-track);
+    border-radius: var(--em-radius-pill);
+    overflow: hidden;
+}
+
+.progress-bar {
+    background-color: var(--em-bar);
+    border-radius: var(--em-radius-pill);
+    transition: width 0.8s var(--em-ease);
+    animation: em-bar-grow 1s var(--em-ease) both;
+}
+
+.progress-bar.bg-success {
+    background-color: var(--em-bar) !important;
+}
+
+.progress-bar.bg-warning {
+    background-color: var(--em-warning) !important;
+}
+
+.progress-bar.bg-danger {
+    background-color: var(--em-expense) !important;
+}

@@ -49,8 +49,25 @@
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- Main CSS -->
-    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <!-- Main CSS (split by section; keep this order, later files override earlier ones) -->
+    <link rel="stylesheet" href="{% static 'css/00-tokens.css' %}">
+    <link rel="stylesheet" href="{% static 'css/01-base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/02-sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/03-topbar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/04-auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/05-cards.css' %}">
+    <link rel="stylesheet" href="{% static 'css/06-buttons.css' %}">
+    <link rel="stylesheet" href="{% static 'css/07-forms.css' %}">
+    <link rel="stylesheet" href="{% static 'css/08-tables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/09-feedback.css' %}">
+    <link rel="stylesheet" href="{% static 'css/10-modals.css' %}">
+    <link rel="stylesheet" href="{% static 'css/11-ai-button.css' %}">
+    <link rel="stylesheet" href="{% static 'css/12-animations.css' %}">
+    <link rel="stylesheet" href="{% static 'css/13-responsive.css' %}">
+    <link rel="stylesheet" href="{% static 'css/14-reduced-motion.css' %}">
+    <link rel="stylesheet" href="{% static 'css/15-profile.css' %}">
+    <link rel="stylesheet" href="{% static 'css/16-dark.css' %}">
+    <link rel="stylesheet" href="{% static 'css/17-rtl.css' %}">
 
     {% block extra_css %}{% endblock %}
 </head>

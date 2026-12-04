@@ -1,0 +1,128 @@
+/* --------------------------------------------------------------------------
+   7. Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+    --bs-btn-border-radius: var(--em-radius-sm);
+    --bs-btn-padding-x: 1.1rem;
+    --bs-btn-padding-y: 0.55rem;
+    --bs-btn-font-weight: 600;
+    transition: background-color var(--em-fast) var(--em-ease),
+                border-color var(--em-fast) var(--em-ease),
+                color var(--em-fast) var(--em-ease),
+                transform var(--em-fast) var(--em-ease),
+                box-shadow var(--em-fast) var(--em-ease);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn:focus-visible {
+    box-shadow: 0 0 0 4px rgba(244, 91, 145, 0.25);
+}
+
+.btn-primary {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-bg: var(--em-primary);
+    --bs-btn-border-color: var(--em-primary);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--em-primary-hover);
+    --bs-btn-hover-border-color: var(--em-primary-hover);
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: var(--em-primary-hover);
+    --bs-btn-active-border-color: var(--em-primary-hover);
+    --bs-btn-focus-shadow-rgb: 244, 91, 145;
+    --bs-btn-disabled-bg: var(--em-primary);
+    --bs-btn-disabled-border-color: var(--em-primary);
+    box-shadow: 0 2px 8px rgba(36, 75, 60, 0.22);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 16px rgba(36, 75, 60, 0.28);
+}
+
+.btn-secondary {
+    --bs-btn-color: var(--em-accent);
+    --bs-btn-bg: var(--em-surface);
+    --bs-btn-border-color: var(--em-border);
+    --bs-btn-hover-color: var(--em-heading);
+    --bs-btn-hover-bg: var(--em-forest-soft);
+    --bs-btn-hover-border-color: var(--em-border);
+    --bs-btn-active-color: var(--em-heading);
+    --bs-btn-active-bg: var(--em-forest-soft);
+    --bs-btn-active-border-color: var(--em-border);
+}
+
+.btn-success {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-bg: #2E7D5B;
+    --bs-btn-border-color: #2E7D5B;
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: #256B4C;
+    --bs-btn-hover-border-color: #256B4C;
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: #256B4C;
+    --bs-btn-active-border-color: #256B4C;
+}
+
+.btn-danger {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-bg: #C2415D;
+    --bs-btn-border-color: #C2415D;
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: #A8344D;
+    --bs-btn-hover-border-color: #A8344D;
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: #A8344D;
+    --bs-btn-active-border-color: #A8344D;
+}
+
+.btn-warning {
+    --bs-btn-bg: var(--em-warning-soft);
+    --bs-btn-border-color: #EBD59A;
+    --bs-btn-color: #8A5E0B;
+    --bs-btn-hover-bg: #F6E4B4;
+    --bs-btn-hover-border-color: #EBD59A;
+    --bs-btn-hover-color: #6F4A07;
+    --bs-btn-active-bg: #F6E4B4;
+    --bs-btn-active-border-color: #EBD59A;
+    --bs-btn-active-color: #6F4A07;
+}
+
+.btn-info {
+    --bs-btn-bg: var(--em-forest-soft);
+    --bs-btn-border-color: var(--em-forest-soft);
+    --bs-btn-color: var(--em-accent);
+    --bs-btn-hover-bg: #D3E4DA;
+    --bs-btn-hover-border-color: #D3E4DA;
+    --bs-btn-hover-color: var(--em-heading);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--em-accent);
+    --bs-btn-border-color: var(--em-primary);
+    --bs-btn-hover-bg: var(--em-primary);
+    --bs-btn-hover-border-color: var(--em-primary);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-active-bg: var(--em-primary-hover);
+    --bs-btn-active-border-color: var(--em-primary-hover);
+    --bs-btn-active-color: #FFFFFF;
+}
+
+.btn-outline-danger {
+    --bs-btn-color: var(--em-expense);
+    --bs-btn-border-color: var(--em-expense);
+    --bs-btn-hover-bg: #C2415D;
+    --bs-btn-hover-border-color: #C2415D;
+    --bs-btn-hover-color: #FFFFFF;
+}
+
+.btn-sm {
+    --bs-btn-padding-x: 0.75rem;
+    --bs-btn-padding-y: 0.35rem;
+    --bs-btn-font-size: 0.85rem;
+}

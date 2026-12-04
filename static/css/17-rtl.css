@@ -1,0 +1,91 @@
+/* --------------------------------------------------------------------------
+   18. Right-to-left (Arabic)
+   Bootstrap's RTL stylesheet handles its own utilities (margins, text
+   alignment). These rules cover the custom components.
+   -------------------------------------------------------------------------- */
+[dir="rtl"] body {
+    font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Letter-spacing breaks Arabic letter joining */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6,
+[dir="rtl"] .section-title,
+[dir="rtl"] .table > thead th,
+[dir="rtl"] .sidebar .brand,
+[dir="rtl"] .chat-author {
+    letter-spacing: 0;
+}
+
+/* Uppercase has no meaning in Arabic */
+[dir="rtl"] .section-title,
+[dir="rtl"] .table > thead th,
+[dir="rtl"] .chat-author {
+    text-transform: none;
+}
+
+/* Sidebar */
+[dir="rtl"] .sidebar a:not(.brand):hover {
+    transform: translateX(-3px);
+}
+
+[dir="rtl"] body.sidebar-collapsed .sidebar a:not(.brand):hover {
+    transform: none;
+}
+
+[dir="rtl"] .sidebar a.active::before {
+    border-radius: 4px 0 0 4px;
+}
+
+@media (max-width: 991.98px) {
+    [dir="rtl"] .sidebar,
+    [dir="rtl"] body.sidebar-collapsed .sidebar {
+        transform: translateX(100%);
+    }
+
+    [dir="rtl"] body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+}
+
+/* Floating AI button tooltip opens toward the page centre */
+[dir="rtl"] .ai-fab-tooltip {
+    right: auto;
+    left: calc(100% + 12px);
+    transform: translate(-6px, -50%);
+}
+
+[dir="rtl"] .ai-fab:hover .ai-fab-tooltip,
+[dir="rtl"] .ai-fab:focus-visible .ai-fab-tooltip {
+    transform: translate(0, -50%);
+}
+
+/* Direction-aware icons */
+[dir="rtl"] .bi-arrow-left,
+[dir="rtl"] .bi-box-arrow-right,
+[dir="rtl"] .bi-box-arrow-in-right,
+[dir="rtl"] .bi-send-fill {
+    transform: scaleX(-1);
+}
+
+/* Chat bubbles: the small corner sits on the avatar side */
+[dir="rtl"] .chat-bubble {
+    border-radius: var(--em-radius) 4px var(--em-radius) var(--em-radius);
+}
+
+[dir="rtl"] .chat-message.is-user .chat-bubble {
+    border-radius: 4px var(--em-radius) var(--em-radius) var(--em-radius);
+}
+
+/* Keep numbers, emails and passwords reading left-to-right inside inputs */
+[dir="rtl"] input[type="email"],
+[dir="rtl"] input[type="password"],
+[dir="rtl"] input[type="number"],
+[dir="rtl"] input[type="date"] {
+    direction: ltr;
+    text-align: right;
+}

@@ -1,0 +1,115 @@
+/* --------------------------------------------------------------------------
+   6. Page header, cards, stats
+   -------------------------------------------------------------------------- */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-title {
+    margin: 0;
+    font-size: 26px;
+}
+
+.page-subtitle {
+    margin: 4px 0 0;
+    color: var(--em-muted);
+    font-size: 14px;
+}
+
+.card,
+.surface-card {
+    background: var(--em-surface);
+    color: var(--em-text);
+    border: 1px solid var(--em-border);
+    border-radius: var(--em-radius);
+    box-shadow: var(--em-shadow-sm);
+    transition: transform var(--em-base) var(--em-ease), box-shadow var(--em-base) var(--em-ease);
+}
+
+.card.shadow-sm {
+    box-shadow: var(--em-shadow-sm) !important;
+}
+
+.card:hover,
+.surface-card:hover {
+    box-shadow: var(--em-shadow);
+}
+
+.card-hover:hover {
+    transform: translateY(-3px);
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--em-border);
+    font-weight: 600;
+    padding: 16px 20px;
+}
+
+.card-body {
+    padding: 22px;
+}
+
+.card-footer {
+    background: transparent;
+    border-top: 1px solid var(--em-border);
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+}
+
+.stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--em-forest-soft);
+    color: var(--em-accent);
+    font-size: 22px;
+}
+
+.stat-icon.is-income {
+    background: var(--em-income-soft);
+    color: var(--em-income);
+}
+
+.stat-icon.is-expense {
+    background: var(--em-expense-soft);
+    color: var(--em-expense);
+}
+
+.stat-label {
+    color: var(--em-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--em-heading);
+    line-height: 1.2;
+}
+
+/* Amount helpers */
+.amount-income {
+    color: var(--em-income);
+    font-weight: 650;
+}
+
+.amount-expense {
+    color: var(--em-expense);
+    font-weight: 650;
+}

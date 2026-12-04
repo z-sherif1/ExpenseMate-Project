@@ -1,0 +1,51 @@
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--em-bg);
+    color: var(--em-text);
+    font-family: var(--em-font);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--em-base) var(--em-ease), color var(--em-base) var(--em-ease);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--em-heading);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+a {
+    color: var(--em-accent);
+    text-decoration: none;
+    transition: color var(--em-fast) var(--em-ease);
+}
+
+a:hover {
+    color: var(--em-heading);
+}
+
+.text-muted {
+    color: var(--em-muted) !important;
+}
+
+::selection {
+    background: var(--em-pink-soft);
+    color: var(--em-heading);
+}
+
+:focus-visible {
+    outline: 3px solid rgba(244, 91, 145, 0.45);
+    outline-offset: 2px;
+}
