@@ -28,6 +28,7 @@ urlpatterns = [
     path('goals/', include('goals.urls')),
     path('dashboard/', include('dashboard.urls')),
     path('ai-assistant/', include('ai_assistant.urls')),
+    path('api/', include('api.urls')),
     
 ]
 

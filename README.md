@@ -22,6 +22,12 @@ The project aims to provide a simple and organized way to understand personal fi
 - Organize transactions using categories.
 - Each user manages their own financial records.
 
+### 🔌 REST API (Django REST Framework)
+- The `api` app exposes categories, transactions, budgets and goals as a JSON API under `/api/`, plus `POST /api/goals/<id>/add-savings/` and `GET /api/dashboard/` (same numbers as the dashboard page).
+- Auth: your logged-in session, or a token from `POST /api/auth/token/` (`username`, `password`), sent as `Authorization: Token <key>`.
+- Every user only sees their own data. Run `python manage.py migrate` once (token table).
+- Browse it at `/api/` while logged in.
+
 ### 🏷️ Category Management
 - Create custom transaction categories.
 - Organize income and expenses separately.
