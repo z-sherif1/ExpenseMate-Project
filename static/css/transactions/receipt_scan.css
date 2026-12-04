@@ -1,0 +1,23 @@
+/* Receipt scan card on the Add Transaction page */
+.receipt-scan-title {
+    color: var(--em-forest);
+    font-weight: 600;
+}
+
+.receipt-scan-hint {
+    color: var(--em-muted);
+    font-size: 0.9rem;
+}
+
+.receipt-scan-file {
+    flex: 1 1 220px;
+}
+
+.receipt-scan-status {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    min-height: 1.25rem;
+}
+
+.receipt-scan-status.ok { color: var(--em-forest); }
+.receipt-scan-status.error { color: var(--em-pink); }

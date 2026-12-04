@@ -22,6 +22,11 @@ The project aims to provide a simple and organized way to understand personal fi
 - Organize transactions using categories.
 - Each user manages their own financial records.
 
+### 🧾 Receipt Scanning (Gemini)
+- On the Add Transaction page, upload a receipt photo (JPG, PNG, WEBP, up to 5 MB).
+- Amount, date, shop name and category are suggested by the Gemini API and filled into the form. Nothing is saved until you press Save, and the image is not stored.
+- Setup: create a free key at https://aistudio.google.com/apikey and add `GEMINI_API_KEY=...` to `.env` (see `.env.example`).
+
 ### 🏷️ Category Management
 - Create custom transaction categories.
 - Organize income and expenses separately.
